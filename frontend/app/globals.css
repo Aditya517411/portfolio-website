@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 5 6 15;          /* #05060f */
+  --surface: 10 12 28;    /* #0a0c1c */
+  --ink: 238 240 255;     /* #eef0ff */
+  --muted: 154 160 195;   /* #9aa0c3 */
+  --accent: 124 92 255;   /* #7c5cff */
+  --accent2: 79 216 255;  /* #4fd8ff */
+
+  --glass-intensity: 1;
+  --glass: rgba(255, 255, 255, calc(0.055 * var(--glass-intensity)));
+  --glass-border: rgba(255, 255, 255, calc(0.14 * var(--glass-intensity)));
+  --radius: 22px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='light'] {
+  --bg: 226 230 247;      /* #e2e6f7 */
+  --surface: 255 255 255;
+  --ink: 18 20 43;        /* #12142b */
+  --muted: 86 93 133;     /* #565d85 */
+  --glass: rgba(255, 255, 255, calc(0.5 * var(--glass-intensity)));
+  --glass-border: rgba(255, 255, 255, calc(0.9 * var(--glass-intensity)));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--ink));
+  font-family: var(--font-body), sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: var(--radius);
+}
+
+.cyber-grid {
+  background-image:
+    linear-gradient(rgb(var(--accent) / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--accent) / 0.08) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+}
+
+.text-gradient {
+  background: linear-gradient(120deg, rgb(var(--accent)), rgb(var(--accent2)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Visible keyboard focus everywhere, incl. inside custom components */
+:focus-visible {
+  outline: 2px solid rgb(var(--accent2));
+  outline-offset: 3px;
+  border-radius: 6px;
+}
